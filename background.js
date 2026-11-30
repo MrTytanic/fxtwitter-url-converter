@@ -22,29 +22,12 @@ browser.menus.onClicked.addListener(async (info, tab) => {
         }
     }
 
-    const url = [postUrl, info.linkUrl, info.pageUrl].find(value => {
-        if (!value) return false;
-
-        try {
-            const { hostname, pathname } = new URL(value);
-            return /^(www\.)?(x|twitter)\.com$/.test(hostname) &&
-                   /^\/[^/]+\/status\/\d+(\/video\/\d+)?\/?$/.test(pathname);
-        } catch {
-            return false;
-        }
-    });
+    const url = [postUrl, info.linkUrl, info.pageUrl].map(toEmbedUrl).find(Boolean);
 
     if (!url) return;
 
     try {
-        const link = new URL(url);
-
-        link.hostname = "fixupx.com";
-        link.pathname = link.pathname.replace(/\/video\/\d+\/?$/, "").replace(/\/$/, "");
-        link.search = "";
-        link.hash = "";
-
-        await navigator.clipboard.writeText(link.href);
+        await navigator.clipboard.writeText(url);
     } catch (error) {
         console.error("Failed to copy link:", error);
     }

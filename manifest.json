@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "FxTwitter URL Converter",
-  "version": "1.0",
+  "version": "1.1.0",
   "description": "Converts Twitter/X post URLs into embed-friendly links for easy sharing.",
   "icons": {
     "48": "icons/fx-icon.svg"
@@ -14,7 +14,7 @@
     "*://*.twitter.com/*"
   ],
   "background": {
-    "scripts": ["background.js"]
+    "scripts": ["url-converter.js", "background.js"]
   },
   "content_scripts": [
     {
@@ -24,7 +24,8 @@
         "*://twitter.com/*",
         "*://*.twitter.com/*"
       ],
-      "js": ["content.js"]
+      "js": ["url-converter.js", "content.js"],
+      "run_at": "document_start"
     }
   ],
   "browser_specific_settings": {

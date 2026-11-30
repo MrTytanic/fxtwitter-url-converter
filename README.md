@@ -19,8 +19,22 @@
 ### How It Works
 
 1. Visit [X (Twitter)](https://x.com/).
-2. Right-click a post and select **Copy Embed Link**.
+2. Open a post's **Share** menu and select **Copy link**, or right-click a post and select **Copy Embed Link**.
 3. Paste the converted `fixupx.com` URL wherever needed.
+
+The normal **Copy link** action copies a clean embed link and confirms when the
+clipboard write succeeds. Tracking parameters and fragments are removed. Other
+Share menu actions continue to work as usual.
+
+### Development
+
+Run `npm test` with Node.js to check URL conversion, right-click copying, and the
+native Share menu integration. Tests use Node's built-in test runner and have no
+dependencies.
+
+To try changes in Firefox, open `about:debugging#/runtime/this-firefox`, click
+**Load Temporary Add-on**, select `manifest.json`, and reload any open X tabs.
+Temporary add-ons are removed when Firefox restarts.
 
 ### Privacy
 
